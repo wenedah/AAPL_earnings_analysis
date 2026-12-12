@@ -3,7 +3,7 @@
 -- BUSINESS QUESTION:
 -- =====================================================
 
--- Creating Table to import the data set into posqreSQL
+-- Creating Tables to import the data set into posqreSQL
 
 CREATE TABLE stock_historical_prices (
  symbol VARCHAR(10)
@@ -17,8 +17,6 @@ CREATE TABLE stock_historical_prices (
  changepercent NUMERIC
  vwap 	NUMERIC
 );
-
-
 
 CREATE TABLE earnings (
     id SERIAL PRIMARY KEY,
@@ -49,27 +47,12 @@ FROM stock_historical_prices
 limit 5;
 
 -- renaming stock price table
-
 ALTER TABLE stock_historical_prices RENAME TO daily_stock_prices;
 
---
-SELECT
-    column_name,
-    data_type
-FROM information_schema.columns
-WHERE table_name = 'earnings'
-ORDER BY ordinal_position;
-
-SELECT
-    column_name,
-    data_type
-FROM information_schema.columns
-WHERE table_name = 'daily_stock_prices'
-ORDER BY ordinal_position;
 
 --- Data quality check
--- Missing values / Duplicate rows 
 
+-- Missing values / Duplicate rows 
 SELECT 
 	count (*) as total_rows,
 	count (*) FILTER (WHERE symbol IS NULL) AS missing_symbol, -- = 0
@@ -77,7 +60,7 @@ SELECT
 	count (*) FILTER (WHERE eps_actual IS NULL) AS missing_eps_actual , -- = 1
     count (*) FILTER (WHERE eps_estimated IS NULL) AS missing_eps_estimated, -- = 54
     count (*) FILTER (WHERE revenue_actual IS NULL) AS missing_revenue_actual, -- = 1
-    count (*) FILTER (WHERE revenue_estimated IS NULL) AS missing_revenue_estimated -- = 48
+    count (*) FILTER (WHERE revenue_estimated IS NULL) AS missing_revenue_estimated -- = 48 -- missing values
 FROM earnings;
 
 
@@ -85,7 +68,6 @@ SELECT *
 FROM earnings;
 
 -- identifying the dates with missing valiues 
-
 SELECT
     symbol,
     earnings_date,
@@ -113,7 +95,8 @@ GROUP BY
     symbol,
     earnings_date
 HAVING COUNT(*) > 1
-ORDER BY earnings_date DESC; -- Result = 0
+ORDER BY earnings_date DESC; 
+-- 0 Duplicate found
 
 -- Checking for duplicate in daily_stock_prices
 SELECT
@@ -125,7 +108,8 @@ GROUP BY
     symbol,
     date
 HAVING COUNT(*) > 1
-ORDER BY date DESC;   --Result = 0
+ORDER BY date DESC; 
+-- 0 Duplicate found
 
 
 SELECT *
