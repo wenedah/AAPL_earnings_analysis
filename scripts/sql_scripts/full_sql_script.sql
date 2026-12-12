@@ -6,15 +6,15 @@
 -- Creating Tables to import the data set into posqreSQL
 
 CREATE TABLE stock_historical_prices (
- symbol VARCHAR(10)
- date	 DATE
- open  NUMERIC
- high  NUMERIC
- low   NUMERIC
- close  NUMERIC
- volume  BIGINT
- change  NUMERIC
- changepercent NUMERIC
+ symbol VARCHAR(10),
+ date	 DATE,
+ open  NUMERIC,
+ high  NUMERIC,
+ low   NUMERIC,
+ close  NUMERIC,
+ volume  BIGINT,
+ change  NUMERIC,
+ changepercent NUMERIC,
  vwap 	NUMERIC
 );
 
