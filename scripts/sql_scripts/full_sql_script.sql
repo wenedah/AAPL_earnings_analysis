@@ -5,8 +5,8 @@
 
 -- Creating Table to import the data set into posqreSQL
 
-CREATE TABLE earnings (
- symbol	character varying"
+CREATE TABLE stock_historical_prices (
+ symbol VARCHAR(10)
  date	 DATE
  open  NUMERIC
  high  NUMERIC
@@ -36,7 +36,6 @@ FROM earnings
 limit 5;
 
 -- counting rows to ensure a camplete dataset 
-
 SELECT COUNT(*)
 FROM earnings;
 -- result = 165 rows
@@ -46,7 +45,7 @@ FROM earnings
 limit 5;
 
 SELECT *
-FROM daily_stock_prices
+FROM stock_historical_prices
 limit 5;
 
 -- renaming stock price table
