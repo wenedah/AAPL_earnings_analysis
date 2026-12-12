@@ -174,7 +174,7 @@ LIMIT 20;
 --'2024-05-02', '2024-08-01', '2024-10-31', '2025-01-30', '2025-05-01', 
 --'2025-07-31', '2025-10-30', '2026-01-29', '2026-04-30', '2026-07-30'
 
--- total of rows between both dates 
+-- total of rows between both dates in daily_stock_prices 
 SELECT COUNT(*) AS total_rows 
 FROM daily_stock_prices
 WHERE date BETWEEN '2021-10-28' AND '2026-07-30';
@@ -220,6 +220,7 @@ WHERE earnings_date IN ( '2021-10-28', '2022-01-27', '2022-04-28', '2022-07-28',
 
 
 -- SECTION 1: Calculate EPS Surprise
+
 --We're calculating the difference between Apple's actual EPS and the analysts' EPS.
 -- Measures how much actual earnings per share exceeded or fell below analysts' estimates.
 
@@ -236,10 +237,11 @@ WHERE earnings_date IN ('2021-10-28', '2022-01-27', '2022-04-28', '2022-07-28',
 						'2024-10-31', '2025-01-30','2025-05-01', '2025-07-31', 
 						'2025-10-30', '2026-01-29', '2026-04-30', '2026-07-30')
 ORDER BY earnings_date DESC;
+-- EPS surprise = EPS Actual - EPS Estimate
+
 
 --Calculate the EPS surprise percentage 
 -- EPS surprise = EPS(Actual - Estimate) / Estimate × 100
-
 SELECT
     symbol,
     earnings_date,
@@ -273,7 +275,6 @@ WHERE earnings_date IN ('2021-10-28', '2022-01-27', '2022-04-28', '2022-07-28',
 ORDER BY earnings_date DESC;
 
 -- Calculating Revenue Surprise
-
 SELECT
     symbol,
     earnings_date,
@@ -290,7 +291,6 @@ ORDER BY earnings_date DESC;
 
 -- source reconciliation for an unusual revenue suprise of (-24%) spotted on ('2021-10-28')
 -- previous estimate ($117.99B) verified estimate ($84.85B)
-
 UPDATE earnings 
 SET revenue_estimated = 84850000000
 WHERE symbol = 'AAPL'
@@ -304,7 +304,6 @@ SELECT
 FROM earnings
 WHERE symbol = 'AAPL'
   AND earnings_date = '2021-10-28';
-
 -- Result = (-1.7%) instead of (-24%)
 
 
@@ -358,17 +357,10 @@ WITH price_sessions AS (
             PARTITION BY symbol
             ORDER BY date
         ) AS next_trading_date,
-        LEAD(open) OVER (
-            PARTITION BY symbol
-            ORDER BY date
-        ) AS next_open,
-        LEAD(close) OVER (
-            PARTITION BY symbol
-            ORDER BY date
-        ) AS next_close
+        LEAD(open) OVER (PARTITION BY symbol ORDER BY date) AS next_open,
+        LEAD(close) OVER (PARTITION BY symbol ORDER BY date) AS next_close
     FROM daily_stock_prices
-    WHERE date BETWEEN '2021-10-28' AND '2026-08-03'
-)
+    WHERE date BETWEEN '2021-10-28' AND '2026-08-03')
 SELECT
     p.symbol,
     date AS earnings_date,
@@ -379,13 +371,9 @@ SELECT
     next_open,
     next_close,
     ROUND(
-        ((next_open - close) / NULLIF(close, 0)) * 100,
-        2
-    ) AS opening_gap_pct,
+        ((next_open - close) / NULLIF(close, 0)) * 100,2) AS opening_gap_pct,
     ROUND(
-        ((next_close - close) / NULLIF(close, 0)) * 100,
-        2
-    ) AS next_session_return_pct
+        ((next_close - close) / NULLIF(close, 0)) * 100,2) AS next_session_return_pct
 FROM price_sessions p
 join earnings e
 	ON p.symbol = e.symbol
@@ -631,10 +619,3 @@ SELECT *
 FROM earnings_performance_report
 order by earnings_date desc;
 LIMIT ;
-
-  ERROR:  syntax error at or near "CORR"
-LINE 1: CORR(revenue_surprise_pct, return_5_sessions_pct)
-        ^ 
-
-SQL state: 42601
-Character: 1
