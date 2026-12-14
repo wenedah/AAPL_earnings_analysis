@@ -70,7 +70,20 @@ The percentage surprise for each financial metric was calculated as:
 
 **EPS Surprise (%)**
 ```bash
- EPS surprise = EPS(Actual - Estimate) / Estimate × 100 
+-- EPS surprise = EPS(Actual - Estimate) / Estimate × 100
+SELECT
+    symbol,
+    earnings_date,
+    eps_actual,
+    eps_estimated,
+   ROUND ((eps_actual - eps_estimated)/ ABS(eps_estimated) * 100, 2) AS eps_surprise_percentage
+FROM earnings
+WHERE earnings_date IN ('2021-10-28', '2022-01-27', '2022-04-28', '2022-07-28',
+						'2022-10-27','2023-02-02', '2023-05-04', '2023-08-03', 
+						'2023-11-02', '2024-02-01', '2024-05-02', '2024-08-01',
+						'2024-10-31', '2025-01-30','2025-05-01', '2025-07-31', 
+						'2025-10-30', '2026-01-29', '2026-04-30', '2026-07-30')
+ORDER BY earnings_date DESC;
 ```
 
 **Revenue Surprise (%)**
