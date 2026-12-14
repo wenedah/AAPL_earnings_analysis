@@ -12,7 +12,7 @@ An interactive PowerBI dashboard can be downloaded [here.]()
 
 The SQL queries utilized to inspect and perform quality checks can be found [here.](scripts/sql_scripts/quality_check_script.sql)
 
-Targeted SQL queries regarding various questions can be found [here.]()
+Full SQL script [here.](scripts/sql_scripts/full_sql_script.sql)
 
 
 ## Business Context and Problem
