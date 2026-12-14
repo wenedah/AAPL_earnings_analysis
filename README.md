@@ -100,7 +100,7 @@ Returns were examined over one, three, and five trading sessions following each 
 
 The analysis revealed that Apple’s earnings surprises had almost no linear relationship with its immediate next session stock returns. However, more positive relationships were observed over five trading sessions, particularly between revenue surprises and subsequent stock performance. These findings suggest that exceeding analyst expectations does not necessarily translate into an immediate positive market reaction.
 
-Below is the overview dashboard from the Power BI analysis, highlighting the key performance indicators, stock-price reactions, and relationships between earnings surprises and subsequent returns.
+Below is the overview dashboard from the Power BI analysis, highlighting the key performance indicators, stock price reactions, and relationships between earnings surprises and subsequent returns.
 
 
 ![Power BI dashboard](images/powerbi_dashboard.png)
