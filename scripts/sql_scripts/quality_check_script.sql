@@ -58,3 +58,22 @@ GROUP BY
 HAVING COUNT(*) > 1
 ORDER BY date DESC; 
 -- 0 Duplicate found
+
+------------------------------------------------------------------------------------------------------------------------------------
+
+-- source reconciliation for an unusual revenue suprise of (-24%) spotted on ('2021-10-28')
+-- previous estimate ($117.99B) verified estimate ($84.85B)
+UPDATE earnings 
+SET revenue_estimated = 84850000000
+WHERE symbol = 'AAPL'
+	AND earnings_date = '2021-10-28';
+ 
+-- Recalculateing revenue suprise
+SELECT 
+    ROUND(
+        ((revenue_actual - revenue_estimated) / NULLIF(revenue_estimated, 0)) * 100, 2) 
+			AS  revenue_surprise_pct 
+FROM earnings
+WHERE symbol = 'AAPL'
+  AND earnings_date = '2021-10-28';
+-- Result = (-1.7%) instead of (-24%)
