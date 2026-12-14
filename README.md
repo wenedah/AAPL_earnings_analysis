@@ -84,13 +84,29 @@ Positive values indicate results above estimates, while negative values indicate
 
 Post-announcement stock performance was measured using:
 
-\[
-\text{Return (\%)}=
-\frac{\text{Ending Price}-\text{Starting Price}}
-{\text{Starting Price}}\times100
-\]
+```
+Stock return = Day_close - Announcement_close / Announcment_close
+```
 
 Returns were examined over one, three, and five trading sessions following each announcement. See the SQL scripts for the precise price references and trading-session logic.
+
+```bash
+-- 1-session return
+((day1_close - announcement_close)
+ / announcement_close) * 100
+
+-- 3-session return
+((day3_close - announcement_close)
+ / announcement_close) * 100
+
+-- 5-session return
+((day5_close - announcement_close)
+ / announcement_close) * 100
+```
+
+Post announcement stock performance was measured using the percentage change between Apple's closing price on the earnings announcement date and its closing price after one, three, and five subsequent trading sessions.
+
+This approach measures the cumulative price change over each period relative to the announcementday closing price.
 
 ## Executive Summary and Key Findings
 
