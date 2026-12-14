@@ -10,7 +10,7 @@ Developed as a proof of concept for a financial new publication, seeking to prod
 
 An interactive PowerBI dashboard can be downloaded [here.]()
 
-The SQL queries utilized to inspect and perform quality checks can be found [here.]()
+The SQL queries utilized to inspect and perform quality checks can be found [here.](scripts/sql_scripts/quality_check_script.sql)
 
 Targeted SQL queries regarding various questions can be found [here.]()
 
