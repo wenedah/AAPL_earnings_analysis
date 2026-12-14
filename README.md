@@ -59,7 +59,7 @@ The analysis was carried out using Python for data extraction and PostgreSQL for
 | Stage | Description | Supporting Files |
 |---|---|---|
 | Data Extraction | Retrieved earnings announcements and historical stock prices from the Financial Modeling Prep API. | [Python Extraction Script](scripts/python_scripts/earnings_extraction_script.py) |
-| Data Preparation and Validation | Prepared the datasets, checked for missing values, duplicates and inconsistencies, and investigated identified anomalies. | [Data Preparation / Validation Queries](ADD_SQL_SCRIPT_LINK) |
+| Data Preparation and Validation |Quality check, checked for missing values, duplicates and inconsistencies, and investigated identified anomalies. | [Data Preparation / Validation Queries](scripts/sql_scripts/quality_check_script.sql) |
 | Earnings Surprise Analysis | Calculated EPS and revenue surprises by comparing actual results against analyst estimates. | [Earnings Surprise SQL Queries](ADD_SQL_SCRIPT_LINK) |
 | Stock Performance Analysis | Calculated Apple's stock returns over one, three, and five trading sessions following earnings announcements. | [Stock Performance SQL Queries](ADD_SQL_SCRIPT_LINK) |
 | Combined Analysis | Joined the earnings and historical price datasets to examine the relationship between earnings surprises and subsequent stock returns across 20 announcements. | [Complete SQL Analysis](ADD_COMPLETE_SQL_SCRIPT_LINK) |
