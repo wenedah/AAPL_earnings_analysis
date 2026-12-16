@@ -147,4 +147,28 @@ The analysis showed almost no relationship between earnings surprises and stock 
 This suggests that the relationship between earnings performance and stock returns may become more noticeable over a longer period. 
 However, earnings surprises alone do not explain Apple's stock price movements.
 
+## Business Implications and Recommendations
+
+The findings suggest four ways a financial news publication can improve its earnings coverage:
+
+1. **Look beyond earnings beats**: A company beating analyst estimates does not guarantee a positive stock reaction.
+2. **Track returns over multiple sessions**: Comparing one, three, and five sessions gives a broader view of market reactions.
+3. **Analyse EPS and revenue separately**: Both metrics may have different relationships with stock performance.
+4. **Consider other market factors**: Include market conditions, company guidance, and investor expectations when explaining price movements.
+
+## Assumptions and Limitations
+
+* Sample size: The analysis covers only 20 earnings announcements.
+* Single company: The findings are based on Apple and may not apply to other companies.
+* Short term returns: Only one, three, and five trading session returns were examined.
+* Correlation: The analysis identifies relationships but does not prove cause and effect.
+* Other factors: Broader market movements, company guidance, and economic conditions were not included.
+* Announcement timing: Returns were calculated from the announcement day closing price, so the full market reaction may not be captured for announcements released outside trading hours.
+
+## Conclusion
+
+This project demonstrates how Python, PostgreSQL, SQL, and Power BI can be used to analyse financial data and answer business questions.
+
+It also shows how combining company earnings data with stock price data can provide useful insights for financial reporting.
+
 
