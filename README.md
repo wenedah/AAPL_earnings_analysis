@@ -128,7 +128,7 @@ Below is the overview dashboard from the Power BI analysis, highlighting the key
 - The strongest 5-session return was **8.59%**, following the January 27, 2022 announcement.
 - The weakest 5-session return was **-7.42%**, following the May 1, 2025 announcement.
 
-## Relationship Between Earnings Surprises and Stock Returns**
+## Relationship Between Earnings Surprises and Stock Returns
 
 - EPS surprise and 1-session returns showed a correlation of **0.099**.
 - Revenue surprise and 1-session returns showed a correlation of **0.102**.
@@ -138,7 +138,7 @@ Revenue surprises showed the strongest observed correlation with five-session st
 
 These findings are descriptive and do not establish causation or predictive power.
 
-### Answer to the Business Question
+## Answer to the Business Question
 
 No, larger positive earnings surprises did not consistently coincide with stronger short term stock returns.
 
