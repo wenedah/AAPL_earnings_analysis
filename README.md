@@ -138,4 +138,13 @@ Revenue surprises showed the strongest observed correlation with five-session st
 
 These findings are descriptive and do not establish causation or predictive power.
 
+### Answer to the Business Question
+
+No, larger positive earnings surprises did not consistently coincide with stronger short term stock returns.
+
+The analysis showed almost no relationship between earnings surprises and stock returns over the first trading session. However, a more positive relationship was observed over five trading sessions, particularly for revenue surprises.
+
+This suggests that the relationship between earnings performance and stock returns may become more noticeable over a longer period. 
+However, earnings surprises alone do not explain Apple's stock price movements.
+
 
